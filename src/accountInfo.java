@@ -9,8 +9,11 @@ public class accountInfo {
     int monthTime;
     int yearTime;
 
-    public accountInfo(String accountName, int accountId, int accountBalance, String accountLocation,
-                        int dayTime, int monthTime, int yearTime, String accountStatus) {
+    private static accountInfo instance;
+    private accountInfo(String accountName, int accountId, int accountBalance,
+                        String accountLocation, int dayTime, int monthTime,
+                        int yearTime, String accountStatus) {
+
         this.accountName = accountName;
         this.accountId = accountId;
         this.accountBalance = accountBalance;
@@ -20,6 +23,16 @@ public class accountInfo {
         this.dayTime = dayTime;
         this.monthTime = monthTime;
         this.yearTime = yearTime;
+    }
+
+    public static accountInfo getInstance(String accountName, int accountId, int accountBalance,
+                                          String accountLocation, int dayTime, int monthTime,
+                                          int yearTime, String accountStatus) {
+        if (instance == null) {
+            instance = new accountInfo(accountName, accountId, accountBalance,
+                    accountLocation, dayTime, monthTime, yearTime, accountStatus);
+        }
+        return instance;
     }
 
     void showStatus() {
@@ -32,6 +45,5 @@ public class accountInfo {
 
     void showAccountStatus() {
         System.out.println("Статус: " + accountStatus);
-        System.out.println("Можливості: ");
     }
 }
