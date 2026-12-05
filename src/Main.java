@@ -1,15 +1,21 @@
 public static void main(String[] args) {
-    AccountInterface account;
+//    AccountInterface account;
+    AccountOnlineStatus status = new AccountOnlineStatus();
 
-    accountInfo accountSingleton = accountInfo.getInstance(
-            "Geryon", 6413, 2500, "Italy",
-            23, 2, 2026, "Basic"
-    );
+    accountInfo account_1 = new accountInfo("Account 1");
+    accountInfo account_2 = new accountInfo("Account 2");
+    accountInfo account_3 = new accountInfo("Account 3");
 
-    System.out.println("----------------------");
-    accountSingleton.showStatus();
-    accountSingleton.showAccountStatus();
-    System.out.println("----------------------");
+    status.addObserver(account_1);
+    status.addObserver(account_2);
+    status.addObserver(account_3);
+
+    System.out.println("-------------------");
+    status.setOnline(false);
+    System.out.println("-------------------");
+    status.setOnline(true);
+    System.out.println("-------------------");
+
 
 //    System.out.println("---------------------- Поліморфізм");
 //    account = new BasicAccountInfo("Sanya", 10123, 353, "Odesa", 15, 3, 2025, "Basic");

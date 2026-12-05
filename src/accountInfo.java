@@ -1,4 +1,4 @@
-public class accountInfo {
+public class accountInfo implements AccountObserver {
     String accountName;
     int accountId;
     int accountBalance;
@@ -8,32 +8,6 @@ public class accountInfo {
     int dayTime;
     int monthTime;
     int yearTime;
-
-    private static accountInfo instance;
-    private accountInfo(String accountName, int accountId, int accountBalance,
-                        String accountLocation, int dayTime, int monthTime,
-                        int yearTime, String accountStatus) {
-
-        this.accountName = accountName;
-        this.accountId = accountId;
-        this.accountBalance = accountBalance;
-        this.accountLocation = accountLocation;
-        this.accountStatus = accountStatus;
-
-        this.dayTime = dayTime;
-        this.monthTime = monthTime;
-        this.yearTime = yearTime;
-    }
-
-    public static accountInfo getInstance(String accountName, int accountId, int accountBalance,
-                                          String accountLocation, int dayTime, int monthTime,
-                                          int yearTime, String accountStatus) {
-        if (instance == null) {
-            instance = new accountInfo(accountName, accountId, accountBalance,
-                    accountLocation, dayTime, monthTime, yearTime, accountStatus);
-        }
-        return instance;
-    }
 
     void showStatus() {
         System.out.println("Аккаунт: " + accountName);
@@ -45,5 +19,18 @@ public class accountInfo {
 
     void showAccountStatus() {
         System.out.println("Статус: " + accountStatus);
+    }
+
+    public accountInfo(String accountName) {
+        this.accountName = accountName;
+    }
+
+    @Override
+    public void update(boolean isOnline) {
+        if (isOnline) {
+            System.out.println(accountName + ": Online");
+        } else {
+            System.out.println(accountName + ": Offline");
+        }
     }
 }
