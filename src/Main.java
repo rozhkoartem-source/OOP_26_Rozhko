@@ -2,9 +2,9 @@ public static void main(String[] args) {
 //    AccountInterface account;
     AccountOnlineStatus status = new AccountOnlineStatus();
 
-    accountInfo account_1 = new accountInfo("Account 1");
-    accountInfo account_2 = new accountInfo("Account 2");
-    accountInfo account_3 = new accountInfo("Account 3");
+    accountInfo account_1 = new accountInfo("Аккаунт Artem");
+    accountInfo account_2 = new accountInfo("Аккаунт Robin");
+    accountInfo account_3 = new accountInfo("Аккаунт Borya");
 
     status.addObserver(account_1);
     status.addObserver(account_2);

@@ -28,9 +28,9 @@ public class accountInfo implements AccountObserver {
     @Override
     public void update(boolean isOnline) {
         if (isOnline) {
-            System.out.println(accountName + ": Online");
+            System.out.println(accountName + ": У мережі");
         } else {
-            System.out.println(accountName + ": Offline");
+            System.out.println(accountName + ": У офлайні");
         }
     }
 }
